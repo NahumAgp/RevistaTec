@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revistas de Divulgación Científica | HumaTec</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #1a365d;
+            --color-secondary: #2c5282;
+            --color-accent: #d69e2e;
+            --color-light: #f8f9fa;
+            --color-dark: #2d3748;
+            --color-gray: #718096;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #2d3748;
+        }
+        
+        .navbar {
+            background-color: var(--color-primary);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--color-accent);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--color-accent) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        
+        .btn-primary:hover {
+            background-color: #b3821c;
+            border-color: #b3821c;
+        }
+        
+        .btn-outline-primary {
+            color: var(--color-primary);
+            border-color: var(--color-accent);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--color-accent);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .publicacion-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 8px;
+            height: 100%;
+        }
+        
+        .publicacion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .publicacion-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .publicacion-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .publicacion-card:hover .publicacion-img img {
+            transform: scale(1.05);
+        }
+        
+        .filter-btn {
+            border-radius: 20px;
+            margin: 0 5px 10px 0;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        
+        .institution-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1;
+        }
+
+        .pagination {
+            margin-top: 2rem;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="logo">Huma<span>tec</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ediciones.html">Revista HumaTec</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="revistas-divulgacion.html">Divulgación Científica</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#libro">Libros</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección de Revistas de Divulgación Científica -->
+    <section class="py-5 mt-4">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Revistas de Divulgación Científica</li>
+                </ol>
+            </nav>
+
+            <div class="row mb-5">
+                <div class="col-md-8">
+                    <h1 class="mb-3">Revistas de Divulgación Científica</h1>
+                    <p class="lead">Descubre publicaciones de divulgación científica de diversas universidades e instituciones, accesibles para todo público interesado en ciencia y tecnología.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            Ordenar por: Institución
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                            <li><a class="dropdown-item" href="#" onclick="sortPublications('institution-asc')">Institución A-Z</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="sortPublications('institution-desc')">Institución Z-A</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="sortPublications('date-desc')">Más recientes</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="sortPublications('date-asc')">Más antiguos</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h5 class="mb-3">Filtrar por institución:</h5>
+                    <div class="d-flex flex-wrap">
+                        <button class="btn btn-outline-primary filter-btn active" onclick="filterByInstitution('all')">Todas</button>
+                        <button class="btn btn-outline-primary filter-btn" onclick="filterByInstitution('ITP')">ITP</button>
+                        <button class="btn btn-outline-primary filter-btn" onclick="filterByInstitution('UNAM')">UNAM</button>
+                        <button class="btn btn-outline-primary filter-btn" onclick="filterByInstitution('IPN')">IPN</button>
+                        <button class="btn btn-outline-primary filter-btn" onclick="filterByInstitution('UAM')">UAM</button>
+                        <button class="btn btn-outline-primary filter-btn" onclick="filterByInstitution('Otras')">Otras</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de revistas -->
+            <div class="row g-4" id="revistas-grid">
+                <!-- Revista 1 - ITP -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="ITP" data-year="2018">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1554475900-0e035852eed1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ciencia al Día">
+                            </div>
+                            <span class="institution-badge badge bg-primary">ITP</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Ciencia al Día</h5>
+                            <p class="card-text">Artículos de divulgación sobre los avances científicos más recientes en lenguaje accesible para todo público.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Trimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2018</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 2 - ITP -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="ITP" data-year="2020">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tecnología Futura">
+                            </div>
+                            <span class="institution-badge badge bg-primary">ITP</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Tecnología Futura</h5>
+                            <p class="card-text">Análisis de tecnologías emergentes y su potencial impacto en la sociedad y la industria. Para entusiastas de la innovación.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Bimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2020</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 3 - UNAM -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="UNAM" data-year="1986">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ciencias UNAM">
+                            </div>
+                            <span class="institution-badge badge bg-success">UNAM</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Ciencias UNAM</h5>
+                            <p class="card-text">Revista de divulgación de la Universidad Nacional Autónoma de México. Aborda temas científicos con rigor pero lenguaje accesible.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Trimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 1986</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 4 - IPN -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="IPN" data-year="2005">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ciencia IPN">
+                            </div>
+                            <span class="institution-badge badge bg-info">IPN</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Ciencia IPN</h5>
+                            <p class="card-text">Publicación del Instituto Politécnico Nacional que acerca la ciencia y tecnología a la sociedad con artículos de fácil comprensión.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Bimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2005</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 5 - UAM -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="UAM" data-year="2010">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ciencia UAM">
+                            </div>
+                            <span class="institution-badge badge bg-warning text-dark">UAM</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Ciencia UAM</h5>
+                            <p class="card-text">Revista de la Universidad Autónoma Metropolitana que divulga investigaciones y avances científicos para público no especializado.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Semestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2010</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 6 - Otra institución -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="Otras" data-year="2015">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ciencia Joven">
+                            </div>
+                            <span class="institution-badge badge bg-secondary">CONACYT</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Ciencia Joven</h5>
+                            <p class="card-text">Publicación del CONACYT dirigida a jóvenes interesados en ciencia. Artículos breves, entrevistas y experimentos caseros.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Trimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2015</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 7 - ITP -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="ITP" data-year="2021">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tecnología y Sociedad">
+                            </div>
+                            <span class="institution-badge badge bg-primary">ITP</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Tecnología y Sociedad</h5>
+                            <p class="card-text">Reflexiones sobre el impacto de la tecnología en la vida cotidiana y el desarrollo social desde una perspectiva multidisciplinaria.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Semestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2021</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 8 - ITP -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="ITP" data-year="2019">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Innovación Educativa">
+                            </div>
+                            <span class="institution-badge badge bg-primary">ITP</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Innovación Educativa</h5>
+                            <p class="card-text">Revista dedicada a explorar nuevas metodologías educativas y tecnologías aplicadas al aprendizaje en el ámbito superior.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Cuatrimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2019</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 9 - UNAM -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="UNAM" data-year="2017">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Naturaleza UNAM">
+                            </div>
+                            <span class="institution-badge badge bg-success">UNAM</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Naturaleza UNAM</h5>
+                            <p class="card-text">Publicación especializada en ciencias naturales, biodiversidad y conservación. Dirigida a estudiantes y público general.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Bimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2017</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 10 - IPN -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="IPN" data-year="2016">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Innovación IPN">
+                            </div>
+                            <span class="institution-badge badge bg-info">IPN</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Innovación IPN</h5>
+                            <p class="card-text">Revista que presenta los proyectos más innovadores desarrollados en el IPN y su impacto en la industria mexicana.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Trimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2016</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 11 - UAM -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="UAM" data-year="2014">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Salud y Bienestar UAM">
+                            </div>
+                            <span class="institution-badge badge bg-warning text-dark">UAM</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Salud y Bienestar UAM</h5>
+                            <p class="card-text">Publicación enfocada en divulgar avances en medicina, salud pública y bienestar social desde una perspectiva científica.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Trimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2014</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revista 12 - Otras -->
+                <div class="col-md-6 col-lg-4 revista-item" data-institution="Otras" data-year="2022">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="position-relative">
+                            <div class="publicacion-img">
+                                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ciencia para Todos">
+                            </div>
+                            <span class="institution-badge badge bg-secondary">CINVESTAV</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Ciencia para Todos</h5>
+                            <p class="card-text">Publicación del CINVESTAV que democratiza el conocimiento científico con explicaciones claras y ejemplos cotidianos.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-secondary">Bimestral</span>
+                                </div>
+                                <small class="text-muted">Desde 2022</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="#" class="btn btn-primary w-100">Visitar sitio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paginación -->
+            <nav aria-label="Paginación de revistas" class="d-flex justify-content-center">
+                <ul class="pagination">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                    </li>
+                    <li class="page-item active">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Sección de estadísticas -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div>Revistas Disponibles</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div>Instituciones Participantes</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">2018</div>
+                        <div>Desde el año</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <div>Artículos Publicados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a href="index.html" class="text-white text-decoration-none">
+                        <span class="logo">Huma<span>tec</span></span>
+                    </a>
+                    <p class="mt-3">Revista científica del Instituto Tecnológico de Pachuca. Publicación dedicada a la divulgación del conocimiento científico y tecnológico.</p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h4>Publicaciones</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="ediciones.html" class="text-white text-decoration-none">Revista HumaTec</a></li>
+                        <li><a href="revistas-divulgacion.html" class="text-white text-decoration-none">Divulgación Científica</a></li>
+                        <li><a href="index.html#libro" class="text-white text-decoration-none">Libro Institucional</a></li>
+                        <li><a href="ediciones.html" class="text-white text-decoration-none">Ediciones Anteriores</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h4>Información</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#colaboradores" class="text-white text-decoration-none">Convocatorias</a></li>
+                        <li><a href="index.html#colaboradores" class="text-white text-decoration-none">Para autores</a></li>
+                        <li><a href="index.html#colaboradores" class="text-white text-decoration-none">Comité editorial</a></li>
+                        <li><a href="index.html#colaboradores" class="text-white text-decoration-none">Indexación</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4>Contacto</h4>
+                    <ul class="list-unstyled">
+                        <li>Dirección: Instituto Tecnológico de Pachuca</li>
+                        <li>Teléfono: (123) 456-7890</li>
+                        <li>Email: humatec@itp.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 HumaTec - Revista Científica del Instituto Tecnológico de Pachuca. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Función para filtrar revistas por institución
+        function filterByInstitution(institution) {
+            const items = document.querySelectorAll('.revista-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Actualizar botones activos
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filtrar elementos
+            items.forEach(item => {
+                if (institution === 'all' || item.dataset.institution === institution) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Función para ordenar publicaciones
+        function sortPublications(criteria) {
+            const grid = document.getElementById('revistas-grid');
+            const items = Array.from(document.querySelectorAll('.revista-item'));
+            
+            items.sort((a, b) => {
+                switch(criteria) {
+                    case 'institution-asc':
+                        return a.dataset.institution.localeCompare(b.dataset.institution);
+                    case 'institution-desc':
+                        return b.dataset.institution.localeCompare(a.dataset.institution);
+                    case 'date-desc':
+                        return parseInt(b.dataset.year) - parseInt(a.dataset.year);
+                    case 'date-asc':
+                        return parseInt(a.dataset.year) - parseInt(b.dataset.year);
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Reordenar elementos en el DOM
+            items.forEach(item => grid.appendChild(item));
+            
+            // Actualizar texto del dropdown
+            const sortButton = document.getElementById('sortDropdown');
+            const sortTexts = {
+                'institution-asc': 'Institución A-Z',
+                'institution-desc': 'Institución Z-A',
+                'date-desc': 'Más recientes',
+                'date-asc': 'Más antiguos'
+            };
+            sortButton.textContent = 'Ordenar por: ' + sortTexts[criteria];
+        }
+    </script>
+</body>
+</html>

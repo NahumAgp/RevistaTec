@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humatec - Revista Científica del ITP</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <span class="logo">Huma<span>tec</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#revista">Revista</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#divulgacion">Divulgación Científica</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#libro">Libro Institucional</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#colaboradores">Para Colaboradores</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#eventos">Avisos</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1>Revista Científica del Instituto Tecnológico de Pachuca</h1>
+                    <p class="lead">Un espacio para la divulgación del conocimiento científico y tecnológico generado por nuestra comunidad académica</p>
+                    <a href="#revista" class="btn btn-primary btn-lg">Explora nuestras publicaciones</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Revista -->
+    <section id="revista" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2>Revista HumaTec</h2>
+                <p class="text-muted">Publicación científica especializada del Instituto Tecnológico</p>
+            </div>
+            
+            <div class="carousel-container position-relative">
+                <button class="carousel-btn prev" onclick="moveCarousel('revista-carousel', -1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="publicaciones-carousel" id="revista-carousel">
+                    <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <button class="carousel-btn next" onclick="moveCarousel('revista-carousel', 1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="ediciones.html" class="btn btn-outline-primary">Ver todas las ediciones</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Divulgación Científica -->
+    <section id="divulgacion" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2>Revistas de Divulgación Científica</h2>
+                <p class="text-muted">Publicaciones accesibles para todo público interesado en ciencia y tecnología</p>
+            </div>
+            
+            <div class="carousel-container position-relative">
+                <button class="carousel-btn prev" onclick="moveCarousel('divulgacion-carousel', -1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="publicaciones-carousel" id="divulgacion-carousel">
+                    <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <button class="carousel-btn next" onclick="moveCarousel('divulgacion-carousel', 1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="revistas-divulgacion.html" class="btn btn-outline-primary">Ver todas las revistas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Libro Institucional -->
+    <section id="libro" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2>Libro Institucional</h2>
+                <p class="text-muted">Publicaciones editoriales que recopilan el conocimiento y la historia de nuestra institución</p>
+            </div>
+            
+            <div class="carousel-container position-relative">
+                <button class="carousel-btn prev" onclick="moveCarousel('libro-carousel', -1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="publicaciones-carousel" id="libro-carousel">
+                    <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <button class="carousel-btn next" onclick="moveCarousel('libro-carousel', 1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-outline-primary">Ver todos los libros</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Información para Colaboradores -->
+    <section id="colaboradores" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2>Información para Colaboradores</h2>
+                <p class="text-muted">Recursos e información importante para nuestra comunidad académica</p>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="enlace-icon mb-3">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <h3>Convocatorias</h3>
+                            <p class="text-muted">Conoce las convocatorias vigentes para publicar en nuestras revistas, participar en eventos y más.</p>
+                            <a href="#" class="btn btn-primary">Ver convocatorias</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="enlace-icon mb-3">
+                                <i class="fas fa-pen-fancy"></i>
+                            </div>
+                            <h3>Para Autores</h3>
+                            <p class="text-muted">Información sobre el proceso de envío, normas editoriales y guías para publicar en nuestras revistas.</p>
+                            <a href="#" class="btn btn-primary">Guía para autores</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="enlace-icon mb-3">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Comité Editorial</h3>
+                            <p class="text-muted">Conoce a nuestro equipo editorial y a los evaluadores que garantizan la calidad de nuestras publicaciones.</p>
+                            <a href="#" class="btn btn-primary">Conocer el comité</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="enlace-icon mb-3">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>Indexación</h3>
+                            <p class="text-muted">Información sobre los índices y bases de datos en los que están registradas nuestras publicaciones.</p>
+                            <a href="#" class="btn btn-primary">Ver indexación</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Noticias y Eventos -->
+    <section id="eventos" class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2>Noticias y Eventos</h2>
+                <p class="text-muted">Mantente informado sobre las actividades y novedades de nuestras publicaciones</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <div class="card border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Lanzamiento nueva edición">
+                        <div class="card-body">
+                            <h3 class="card-title">Lanzamiento de la edición especial sobre inteligencia artificial</h3>
+                            <p class="card-text">La revista HumaTec presenta su más reciente número dedicado a los avances en inteligencia artificial y sus aplicaciones en la industria nacional. Incluye contribuciones de investigadores nacionales e internacionales.</p>
+                            <a href="#" class="btn btn-primary">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Próximos Eventos</h3>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item border-0">
+                                    <div class="evento-fecha text-muted small">15 Octubre 2025</div>
+                                    <div class="evento-titulo fw-bold">Conferencia: El futuro de las publicaciones científicas</div>
+                                </li>
+                                <li class="list-group-item border-0">
+                                    <div class="evento-fecha text-muted small">28 Octubre 2025</div>
+                                    <div class="evento-titulo fw-bold">Taller: Redacción científica para investigadores</div>
+                                </li>
+                                <li class="list-group-item border-0">
+                                    <div class="evento-fecha text-muted small">5 Noviembre 2025</div>
+                                    <div class="evento-titulo fw-bold">Presentación del libro "Innovación en ingeniería 2025"</div>
+                                </li>
+                                <li class="list-group-item border-0">
+                                    <div class="evento-fecha text-muted small">20 Noviembre 2025</div>
+                                    <div class="evento-titulo fw-bold">Ceremonia de premiación a mejores artículos 2025</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a href="#" class="footer-logo d-block mb-3">Huma<span>tec</span></a>
+                    <p>Revista científica del Instituto Tecnológico. Publicación dedicada a la divulgación del conocimiento científico y tecnológico.</p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h4>Publicaciones</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#revista" class="text-white text-decoration-none">Revista HumaTec</a></li>
+                        <li><a href="#divulgacion" class="text-white text-decoration-none">Divulgación Científica</a></li>
+                        <li><a href="#libro" class="text-white text-decoration-none">Libro Institucional</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Ediciones Anteriores</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h4>Información</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#colaboradores" class="text-white text-decoration-none">Convocatorias</a></li>
+                        <li><a href="#colaboradores" class="text-white text-decoration-none">Para autores</a></li>
+                        <li><a href="#colaboradores" class="text-white text-decoration-none">Comité editorial</a></li>
+                        <li><a href="#colaboradores" class="text-white text-decoration-none">Indexación</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4>Contacto</h4>
+                    <ul class="list-unstyled">
+                        <li>Dirección: Instituto Tecnológico</li>
+                        <li>Teléfono: (123) 456-7890</li>
+                        <li>Email: humatec@itp.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 HumaTec - Revista Científica del Instituto Tecnológico. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>

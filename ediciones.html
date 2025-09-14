@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todas las Ediciones | HumaTec</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #1a365d;
+            --color-secondary: #2c5282;
+            --color-accent: #d69e2e;
+            --color-light: #f8f9fa;
+            --color-dark: #2d3748;
+            --color-gray: #718096;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #2d3748;
+        }
+        
+        .navbar {
+            background-color: var(--color-primary);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--color-accent);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--color-accent) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        
+        .btn-primary:hover {
+            background-color: #b3821c;
+            border-color: #b3821c;
+        }
+        
+        .btn-outline-primary {
+            color: var(--color-primary);
+            border-color: var(--color-accent);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--color-accent);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .publicacion-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 8px;
+            height: 100%;
+        }
+        
+        .publicacion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .publicacion-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .publicacion-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .publicacion-card:hover .publicacion-img img {
+            transform: scale(1.05);
+        }
+        
+        .filter-btn {
+            border-radius: 20px;
+            margin: 0 5px 10px 0;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="logo">Huma<span>tec</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="ediciones.html">Todas las Ediciones</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#divulgacion">Divulgación</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#libro">Libros</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección de Todas las Ediciones -->
+    <section class="py-5 mt-4">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Todas las Ediciones</li>
+                </ol>
+            </nav>
+
+            <div class="row mb-5">
+                <div class="col-md-8">
+                    <h1 class="mb-3">Todas las Ediciones de HumaTec</h1>
+                    <p class="lead">Explora nuestro archivo completo de publicaciones científicas desde 2018 hasta la actualidad.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            Ordenar por: Más recientes
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                            <li><a class="dropdown-item" href="#">Más recientes</a></li>
+                            <li><a class="dropdown-item" href="#">Más antiguos</a></li>
+                            <li><a class="dropdown-item" href="#">Por título A-Z</a></li>
+                            <li><a class="dropdown-item" href="#">Por título Z-A</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h5 class="mb-3">Filtrar por año:</h5>
+                    <div class="d-flex flex-wrap">
+                        <button class="btn btn-outline-primary filter-btn active">Todos</button>
+                        <button class="btn btn-outline-primary filter-btn">2025</button>
+                        <button class="btn btn-outline-primary filter-btn">2024</button>
+                        <button class="btn btn-outline-primary filter-btn">2023</button>
+                        <button class="btn btn-outline-primary filter-btn">2022</button>
+                        <button class="btn btn-outline-primary filter-btn">2021</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de ediciones -->
+            <div class="row g-4">
+                <!-- Edición 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1588666309990-d68f08e3d4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 15, No. 3 - 2025">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 15, No. 3 - 2025</h5>
+                            <p class="card-text">Innovación tecnológica y desarrollo sostenible: enfoques multidisciplinarios.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">15 Artículos</span>
+                                </div>
+                                <small class="text-muted">Sept 2025</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 15, No. 2 - 2025">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 15, No. 2 - 2025</h5>
+                            <p class="card-text">Avances en ingeniería y ciencias aplicadas: desde nanotecnología hasta macroinfraestructuras.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">12 Artículos</span>
+                                </div>
+                                <small class="text-muted">Jun 2025</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Edición Especial - Túnel de Viento">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Edición Especial - Túnel de Viento</h5>
+                            <p class="card-text">Investigaciones y aplicaciones del nuevo túnel de viento del Instituto Tecnológico.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">8 Artículos</span>
+                                </div>
+                                <small class="text-muted">Ago 2025</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 15, No. 1 - 2025">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 15, No. 1 - 2025</h5>
+                            <p class="card-text">Perspectivas en inteligencia artificial y su aplicación en la industria 4.0.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">10 Artículos</span>
+                                </div>
+                                <small class="text-muted">Mar 2025</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1516245834210-c4c142787335?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 14, No. 4 - 2024">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 14, No. 4 - 2024</h5>
+                            <p class="card-text">Tendencias en biotecnología y salud: avances en medicina genómica y terapias innovadoras.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">14 Artículos</span>
+                                </div>
+                                <small class="text-muted">Dic 2024</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 14, No. 3 - 2024">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 14, No. 3 - 2024</h5>
+                            <p class="card-text">Energías renovables y transición energética: tecnologías para un futuro sostenible.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">11 Artículos</span>
+                                </div>
+                                <small class="text-muted">Sep 2024</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 7 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 14, No. 2 - 2024">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 14, No. 2 - 2024</h5>
+                            <p class="card-text">Ciencia de datos y analítica: aplicaciones en la industria y la investigación científica.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">13 Artículos</span>
+                                </div>
+                                <small class="text-muted">Jun 2024</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 8 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 14, No. 1 - 2024">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 14, No. 1 - 2024</h5>
+                            <p class="card-text">Tecnología y sociedad: el impacto de la innovación en el desarrollo humano y social.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">9 Artículos</span>
+                                </div>
+                                <small class="text-muted">Mar 2024</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edición 9 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card publicacion-card shadow-sm">
+                        <div class="publicacion-img">
+                            <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vol. 13, No. 4 - 2023">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Vol. 13, No. 4 - 2023</h5>
+                            <p class="card-text">Materiales avanzados: nuevos compuestos y aplicaciones en la industria manufacturera.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">12 Artículos</span>
+                                </div>
+                                <small class="text-muted">Dic 2023</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="revista.html" class="btn btn-primary w-100">Leer ahora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paginación -->
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                    </li>
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a href="index.html" class="logo d-block mb-3">Huma<span>tec</span></a>
+                    <p>Revista científica del Instituto Tecnológico. Publicación dedicada a la divulgación del conocimiento científico y tecnológico.</p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Publicaciones</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="ediciones.html" class="text-white text-decoration-none">Todas las Ediciones</a></li>
+                        <li><a href="index.html#divulgacion" class="text-white text-decoration-none">Divulgación Científica</a></li>
+                        <li><a href="index.html#libro" class="text-white text-decoration-none">Libro Institucional</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Información</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#colaboradores" class="text-white text-decoration-none">Convocatorias</a></li>
+                        <li><a href="index.html#colaboradores" class="text-white text-decoration-none">Para autores</a></li>
+                        <li><a href="index.html#colaboradores" class="text-white text-decoration-none">Comité editorial</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contacto</h5>
+                    <ul class="list-unstyled">
+                        <li>Dirección: Instituto Tecnológico</li>
+                        <li>Teléfono: (123) 456-7890</li>
+                        <li>Email: humatec@itp.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 HumaTec - Revista Científica del Instituto Tecnológico. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para funcionalidad de filtros -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activar filtros al hacer clic
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remover clase active de todos los botones
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Agregar clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    // Aquí iría la lógica real de filtrado en una aplicación funcional
+                });
+            });
+        });
+    </script>
+</body>
+</html>
