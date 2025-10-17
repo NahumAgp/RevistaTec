@@ -232,3 +232,34 @@ document.addEventListener('DOMContentLoaded', function() {
     // También actualizar en resize
     window.addEventListener('resize', updateArrowVisibility);
 });
+// Animación de navbar al hacer scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const navbar = document.querySelector('.navbar');
+    const scrollThreshold = 100; // Píxeles a scrollear antes de contraer
+    
+    function updateNavbar() {
+        if (window.scrollY > scrollThreshold) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+    
+    // Ejecutar al cargar la página
+    updateNavbar();
+    
+    // Ejecutar al hacer scroll (con throttling para mejor rendimiento)
+    let ticking = false;
+    window.addEventListener('scroll', function() {
+        if (!ticking) {
+            requestAnimationFrame(function() {
+                updateNavbar();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+    
+    // También ejecutar al redimensionar la ventana
+    window.addEventListener('resize', updateNavbar);
+});
